@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان تقييم التجربة المدرسية الشامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .survey-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .survey-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ecf0f1;
+        }
+
+        .survey-header h1 {
+            color: #2c3e50;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .survey-header p {
+            color: #7f8c8d;
+            font-size: 15px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 18px;
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label.main-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            background-color: #fcfcfc;
+        }
+
+        .form-control:focus {
+            border-color: #8ec5fc;
+            outline: none;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(142, 197, 252, 0.2);
+        }
+
+        .options-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #ecf0f1;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .option-label:hover {
+            background: #e0e6ed;
+            border-color: #bdc3c7;
+        }
+
+        .option-label input[type="radio"],
+        .option-label input[type="checkbox"] {
+            accent-color: #667eea;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* تنسيق شريط التمرير */
+        .range-slider {
+            width: 100%;
+            accent-color: #667eea;
+            margin-top: 10px;
+        }
+        
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .success-message h2 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .survey-container {
+                padding: 25px;
+            }
+            .options-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="survey-container">
+        <form id="studentSurvey">
+            <div class="survey-header">
+                <h1>رأيك يهمنا! 🎓</h1>
+                <p>صوتك يحدث فرقاً.. شاركنا تقييمك الشامل لنرتقي بمدرستنا معاً.</p>
+            </div>
+
+            <h3 class="section-title">👤 معلومات أساسية</h3>
+            
+            <div class="form-group">
+                <label for="studentName" class="main-label">الاسم الكامل (اختياري)</label>
+                <input type="text" id="studentName" class="form-control" placeholder="اكتب اسمك هنا...">
+            </div>
+
+            <div class="form-group">
+                <label for="studentGrade" class="main-label">المستوى الدراسي *</label>
+                <select id="studentGrade" class="form-control" required>
+                    <option value="" disabled selected>اختر مستواك الدراسي</option>
+                    <option value="1">السنة الأولى</option>
+                    <option value="2">السنة الثانية</option>
+                    <option value="3">السنة الثالثة</option>
+                    <option value="4">السنة الرابعة</option>
+                </select>
+            </div>
+
+            <h3 class="section-title">📚 الجانب الأكاديمي</h3>
+
+            <div class="form-group">
+                <label class="main-label">كيف تقيم شرح الأساتذة للدروس بشكل عام؟ *</label>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="teachingQuality" value="excellent" required> ممتاز 🌟
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="teachingQuality" value="good"> جيد 👍
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="teachingQuality" value="average"> مقبول 👌
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="main-label">كيف تجد كمية الواجبات المنزلية؟</label>
+                <input type="range" class="range-slider" min="1" max="5" value="3" id="homeworkLoad">
+                <div class="range-labels">
+                    <span>قليلة جداً</span>
+                    <span>معتدلة</span>
+                    <span>كثيرة جداً</span>
+                </div>
+            </div>
+
+            <h3 class="section-title">🏫 البيئة المدرسية والمرافق</h3>
+
+            <div class="form-group">
+                <label class="main-label">هل تشعر بالراحة والأمان داخل المدرسة؟ *</label>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="safety" value="always" required> نعم، دائماً 🛡️
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="safety" value="sometimes"> أحياناً ⚖️
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="safety" value="never"> لا أشعر بذلك 🚫
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="main-label">ما هي المرافق التي تعتقد أنها تحتاج إلى تحسين؟ (يمكنك اختيار أكثر من إجابة)</label>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="checkbox" name="facilities" value="toilets"> دورات المياه
+                    </label>
+                    <label class="option-label">
+                        <input type="checkbox" name="facilities" value="library"> المكتبة
+                    </label>
+                    <label class="option-label">
+                        <input type="checkbox" name="facilities" value="sports"> الملاعب الرياضية
+                    </label>
+                    <label class="option-label">
+                        <input type="checkbox" name="facilities" value="canteen"> الكافتيريا/المقصف
+                    </label>
+                </div>
+            </div>
+
+            <h3 class="section-title">💡 مساحة حرة</h3>
+
+            <div class="form-group">
+                <label for="suggestions" class="main-label">ما هي اقتراحاتك لتحسين أجواء المدرسة؟</label>
+                <textarea id="suggestions" class="form-control" rows="4" placeholder="شاركنا أفكارك الإبداعية..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">إرسال الاستبيان الآن</button>
+        </form>
+
+        <div id="successMessage" class="success-message">
+            <div class="success-icon">✔️</div>
+            <h2>شكراً لك على وقتك!</h2>
+            <p>لقد استلمنا إجاباتك بنجاح. مساهمتك ستساعدنا في بناء بيئة مدرسية أفضل للجميع.</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('studentSurvey');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            form.style.transition = "opacity 0.4s ease";
+            form.style.opacity = '0';
+            
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                successMessage.animate([
+                    { opacity: 0, transform: 'scale(0.9)' },
+                    { opacity: 1, transform: 'scale(1)' }
+                ], {
+                    duration: 500,
+                    fill: 'forwards',
+                    easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)' // تأثير ارتداد خفيف للمسة احترافية
+                });
+            }, 400);
+        });
+    </script>
+</body>
+</html>
